@@ -1,50 +1,80 @@
 const dogs = [
     {
-        name: "pedro",
-        traits: ["esterilizado", "desparasitado"],
+        name: "Brad Pitt",
+        traits: ["jugueton", "desparasitado"],
         age: "4 años",
-        imageUrl: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80",
+        imageUrl: "img/bradpitt.png",
         badge: "GANADOR"
     },
     {
-        name: "cachupin",
-        traits: ["vacunas al día", "muy juguetón"],
+        name: "Chocolatina",
+        traits: ["vacunas al día", "muy juguetona"],
         age: "2 años",
-        imageUrl: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=400&q=80",
+        imageUrl: "img/chocolatina.png",
         badge: "NUEVO"
     },
     {
-        name: "luna",
-        traits: ["tranquila", "ideal departamento"],
+        name: "Kanté",
+        traits: ["jugueton", "ideal conejos"],
         age: "6 años",
-        imageUrl: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=400&q=80",
+        imageUrl: "img/kante.png",
         badge: null
     },
     {
-        name: "rocky",
-        traits: ["esterilizado", "protector"],
+        name: "Oreo",
+        traits: ["jugueton", "cariñoso"],
         age: "3 años",
-        imageUrl: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=400&q=80",
+        imageUrl: "img/oreo.png",
         badge: "URGENTE"
+    },
+    {
+        name: "Presspucio",
+        traits: ["vacunas al día", "le gusta la ropa"],
+        age: "2 años",
+        imageUrl: "img/presspucio.png",
+        badge: null
+    },
+    {
+        name: "Rascabuche",
+        traits: ["leal", "buen guardián"],
+        age: "5 años",
+        imageUrl: "img/rascabuche.png",
+        badge: null
+    },
+    {
+        name: "Ribéry",
+        traits: ["desparasitado", "bastante jugueton"],
+        age: "1 año",
+        imageUrl: "img/ribery.png",
+        badge: "NUEVO"
+    },
+    {
+        name: "Wilson",
+        traits: ["preñador", "muy peludo"],
+        age: "3 años",
+        imageUrl: "img/wilson.png",
+        badge: null
     }
 ];
 
 function renderDogs() {
     const grid = document.getElementById('dogs-grid');
-    
+
     grid.innerHTML = '';
 
-    dogs.forEach(dog => {
+    for (const dog of dogs) {
         const traitsHtml = dog.traits.join('<br>');
-        
+
         const badgeHtml = dog.badge ? `<span class="badge">${dog.badge}</span>` : '';
 
         const cardHtml = `
             <div class="card">
                 ${badgeHtml}
-                <img src="${dog.imageUrl}" alt="${dog.name}" class="card-img">
-                <div class="card-content">
+                <div class="card-img-wrap">
+                    <img src="${dog.imageUrl}" alt="${dog.name}" class="card-img">
                     <h2 class="card-title">${dog.name}</h2>
+                </div>
+                <div class="card-content">
                     <div class="card-details">
                         ${traitsHtml}<br>
                         <strong>${dog.age}</strong>
@@ -54,7 +84,7 @@ function renderDogs() {
             </div>
         `;
         grid.innerHTML += cardHtml;
-    });
+    }
 }
 
 renderDogs();
