@@ -28,7 +28,7 @@ const dogs = [
         badge: "URGENTE"
     },
     {
-        name: "Presspucio",
+        name: "Chinchirria",
         traits: ["vacunas al día", "le gusta la ropa"],
         age: "2 años",
         imageUrl: "img/presspucio.png",
